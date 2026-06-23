@@ -19,7 +19,7 @@ export const Note = () => {
   const deleteNote=async()=>{
     try {
       const noteId=note._id;
-      await axios.delete(`http://localhost:3000/api/note/${noteId}`,{withCredentials:true});
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/note/${noteId}`,{withCredentials:true});
       navigate("/")
     } catch (error) {
       console.log(error.response.data.message);
@@ -28,7 +28,7 @@ export const Note = () => {
   const handlePin=()=>{
     try{
     const noteId=note._id;
-    axios.put(`http://localhost:3000/api/note/${noteId}`,{pinned:!note.pinned},{withCredentials:true});
+    axios.put(`${import.meta.env.VITE_API_URL}/api/note/${noteId}`,{pinned:!note.pinned},{withCredentials:true});
     setnote({...note,pinned:!note.pinned})
     }
     catch(err){

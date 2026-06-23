@@ -8,12 +8,14 @@ import noterouter from "./routes/note.route.js";
 const app=express();
 dotenv.config();
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:["http://localhost:5173",
+           "https://mern-notes-client.netlify.app"
+    ],
     credentials:true
 }));
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.static("public"));
+app.use("/uploads", express.static("public/uploads"));
 const dbconnection=()=>{
     try {
         const uri=process.env.URI

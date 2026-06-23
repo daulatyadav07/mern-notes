@@ -1,14 +1,17 @@
 import { usercollection } from "../models/user.model.js"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
+import dotenv from "dotenv"
+dotenv.config();
 export const createUser= async(req,res)=>{
     const {username,email,password}=req.body
     const userFile=req.file
    const hashPassword= await bcrypt.hash(password,10);
+   const BACKEND_URL=process.env.BACKEND_URL
     try {
         const user= await new usercollection({
           username:username,email:email,password:hashPassword,
-          userProfileImage:userFile?`http://localhost:3000/${userFile.filename}`:null
+          userProfileImage:userFile?`${BACKEND_URL}/uploads/${userFile.filename}`:null
            });
         user.save();
         res.status(200).json({message:"data created",userdata:{user}});
@@ -31,13 +34,18 @@ export const loginUser=async(req,res)=>{
      if(!matchpassword){
        return res.status(403).json({message:"incorect password"});
      }
-     //generate jwt token and cookie
+     //generate jwt token
      const secret_key=process.env.JWT_SECRET_KEY
      const token=jwt.sign({id:user._id},secret_key,{expiresIn:"3d"})
      if(token){
-      res.cookie("token",token,{httpOnly:true})
+      res.cookie("token",token,{
+        httpOnly:true,
+        secure:process.env.NODE_ENV==="production",
+        sameSite: process.env.NODE_ENV==="production"?"none":"lax",
+        path:"/"
+      })
      }
-      res.status(200).json({message:" loggedin Successfull",userdata:user});
+      res.status(200).json({message:" loggedin Successfull",token:token,userdata:user});
  } catch (error) {
     res.status(500).json({message:"server error"})
  }
@@ -66,8 +74,9 @@ export const updateUser=async(req,res)=>{
     const userProfileImage=req.file;
     const hashPassword= await bcrypt.hash(password,10)
     const userId=req.user.id;
+    const BACKEND_URL=process.env.BACKEND_URL
     await usercollection.findByIdAndUpdate(userId,{$set:{username,email,
-    password:hashPassword,userProfileImage:userProfileImage?`http://localhost:3000/${userProfileImage.filename}`:null}},{new:true});
+    password:hashPassword,userProfileImage:userProfileImage?`${BACKEND_URL}/uploads/${userProfileImage.filename}`:null}},{new:true});
     res.status(200).json({message:"user data updated"})
   } catch (error) {
     res.status(500).json({message:"failed to updte"})

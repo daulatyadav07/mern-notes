@@ -18,7 +18,7 @@ const Updateprofile = () => {
          if(userimage){
           formdata.append("upload_img",userimage)
          }
-        const res=await axios.put("http://localhost:3000/api/user",formdata,{withCredentials:true});
+        const res=await axios.put(`${import.meta.env.VITE_API_URL}/api/user`,formdata,{withCredentials:true});
         console.log(res.data.message);
         navigate("/")
       } catch (error) {

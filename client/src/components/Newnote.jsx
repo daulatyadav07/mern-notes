@@ -1,27 +1,11 @@
 import React from 'react'
-import {useForm} from "react-hook-form"
-import axios from "axios"
-import { useNavigate } from 'react-router-dom'
+import { useForm } from 'react-hook-form';
+import axiosInstance from '../lib/axiosInstance';
 const Newnote = () => {
-  const {register,handleSubmit,formState:{errors}}=useForm();
-  const navigate=useNavigate();
-  const handledata=async(data)=>{
-    try{
- await axios.post("http://localhost:3000/api/note",{
-  title:data.title,
-  content:data.content,
- tags:data.tags.split(",").map((tag)=>tag.trim()),
-  pinned:data.pinned,
-  archived:data.archived,
-},{withCredentials:true})
-navigate("/")
-console.log(data.pinned);
-    }
-    catch(err){
-     alert(err.response.data.message)
-     navigate("/login")
-    }
-  }
+  const { register, handleSubmit, formState: { errors } } = useForm();
+  const handledata = (data) => {
+   await axiosInstance.post('/notes',{title:data.title,content:data.content,tags:data.tags,pinned:data.pinned,archived:data.archived},{withCredentials:true});
+  };
   return (
   <div className="flex justify-center items-center min-h-screen">
   <form
@@ -71,4 +55,5 @@ console.log(data.pinned);
 
   )
 }
+
 export default Newnote;

@@ -1,7 +1,7 @@
 import { useState,useEffect } from 'react'
 import Card from './Card'
 import { useNavigate,Link } from 'react-router-dom'
-import axios from 'axios'
+import axiosInstance from '../lib/axiosInstance'
 import { useContext } from 'react'
 import { Notecontextobj } from '../Context/NoteCcontext.jsx'
 const Home = () => {
@@ -9,7 +9,7 @@ const Home = () => {
   const {notedata,setnotedata}=useContext(Notecontextobj);
   const getNotes=async()=>{
     try {
-      const res=await axios.get("http://localhost:3000/api/note",{withCredentials:true});
+      const res=await axiosInstance.get(`/api/note`);
     setnotedata(res.data.activenotes)
     } catch (error) {
       console.log(error.response.data.message);

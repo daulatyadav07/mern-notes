@@ -1,7 +1,7 @@
 import { useState ,useContext} from 'react'
 import {Outlet,Link} from 'react-router-dom';
 import { Userinfo } from '../Context/AuthContext';
-import axios from 'axios';
+import axiosInstance from '../lib/axiosInstance';
 import { Notecontextobj } from '../Context/NoteCcontext';
 const Navbar = () => {
   const [tog,settog]=useState(false);
@@ -19,7 +19,8 @@ document.documentElement.setAttribute("data-theme", "dark");
   }
   const handleLogout= async()=>{
     try{
-      await axios.post("http://localhost:3000/api/user/logout",{},{withCredentials:true})
+      await axiosInstance.post(`/api/user/logout`,{})
+          localStorage.removeItem('token');
           setnotedata([]);
           setuser(null)
     }

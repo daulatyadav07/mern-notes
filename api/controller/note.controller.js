@@ -11,7 +11,7 @@ export const createNote= async(req,res)=>{
         archived:archived,
         userId:tokenUserId
     });
-    note.save();
+     await note.save();
     res.status(200).json({message:"note created",data:note});
  } catch (error) {
     res.status(500).json({message:"server error"})

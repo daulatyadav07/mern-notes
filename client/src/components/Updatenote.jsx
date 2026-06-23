@@ -10,7 +10,7 @@ const Updatenote = () => {
     const updateNote=async(e)=>{
         const noteId=note._id;
         try {
-           const res= await axios.put(`http://localhost:3000/api/note/${noteId}`,
+           const res= await axios.put(`${import.meta.env.VITE_API_URL}/api/note/${noteId}`,
             {title:e.title,
             content:e.content,
             tags:e.tags.split(",").map((tag)=>tag.trim()),

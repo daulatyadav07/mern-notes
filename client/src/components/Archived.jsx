@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import Card from './Card'
-import axios from 'axios';
+import axiosInstance from '../lib/axiosInstance'
 const Archived = () => {
   const [archivedNote, setArchived] = useState([]);
   const getArchived=async()=>{
     try {
-      const res=await axios.get("http://localhost:3000/api/note",{withCredentials:true });
+      const res=await axiosInstance.get(`/api/note`);
       setArchived(res.data.Archived);
     } catch (error) {
       console.log(error.response?.data?.message || error.message);

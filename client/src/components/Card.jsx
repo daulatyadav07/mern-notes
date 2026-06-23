@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Notecontextobj } from "../Context/NoteCcontext";
-const Card = ({ item }) => {
+const Card = ({item}) => {
   const navigate = useNavigate();
   const { setnote } = useContext(Notecontextobj);
   const openNote = () => {

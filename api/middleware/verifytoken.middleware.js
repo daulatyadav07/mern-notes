@@ -3,7 +3,15 @@ import dotenv from "dotenv";
 dotenv.config();
 export const verifytoken= async(req,res,next)=>{
     try {
-        const token=req.cookies.token;
+        // Check for token in cookies (for backward compatibility) or Authorization header
+        let token = req.cookies.token;
+        
+        if (!token) {
+            const authHeader = req.headers.authorization;
+            if (authHeader && authHeader.startsWith('Bearer ')) {
+                token = authHeader.substring(7);
+            }
+        }
         if(!token){
             return res.status(403).json({message:"must be login"})
         }
@@ -16,5 +24,6 @@ export const verifytoken= async(req,res,next)=>{
             next();
     } catch (error) {
         console.log("Not working");
+        res.status(403).json({message:"Invalid token"})
     }
 }
